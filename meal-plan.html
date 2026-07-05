@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>7-Day Vegetarian Meal Plan</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f5f0e8;
+    --dark: #1a1a14;
+    --olive: #5a6b3a;
+    --sage: #8fa672;
+    --terracotta: #c4693e;
+    --warm-mid: #d4c9b0;
+    --accent: #e8875a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background-color: var(--cream);
+    color: var(--dark);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.6;
+  }
+
+  header {
+    background: var(--dark);
+    color: var(--cream);
+    padding: 3rem 2rem 2.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  header::before {
+    content: '';
+    position: absolute;
+    top: -60px; left: -60px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: var(--olive);
+    opacity: 0.15;
+  }
+
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; right: -40px;
+    width: 250px; height: 250px;
+    border-radius: 50%;
+    background: var(--terracotta);
+    opacity: 0.12;
+  }
+
+  .header-tag {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 0.75rem;
+    font-weight: 500;
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 0.5rem;
+  }
+
+  .header-sub {
+    font-size: 0.85rem;
+    color: var(--warm-mid);
+    font-weight: 300;
+  }
+
+  .calorie-badge {
+    display: inline-block;
+    margin-top: 1.2rem;
+    background: var(--terracotta);
+    color: white;
+    padding: 0.35rem 1.1rem;
+    border-radius: 100px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+  }
+
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 4rem;
+  }
+
+  .intro-strip {
+    background: var(--olive);
+    color: var(--cream);
+    padding: 1.2rem 1.5rem;
+    border-radius: 8px;
+    margin-bottom: 2.5rem;
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .intro-stat { }
+  .intro-stat .val {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    display: block;
+  }
+  .intro-stat .lbl {
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0.75;
+  }
+
+  .day-card {
+    background: white;
+    border-radius: 12px;
+    margin-bottom: 1.5rem;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    animation: fadeUp 0.4s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .day-card:nth-child(1) { animation-delay: 0.05s; }
+  .day-card:nth-child(2) { animation-delay: 0.1s; }
+  .day-card:nth-child(3) { animation-delay: 0.15s; }
+  .day-card:nth-child(4) { animation-delay: 0.2s; }
+  .day-card:nth-child(5) { animation-delay: 0.25s; }
+  .day-card:nth-child(6) { animation-delay: 0.3s; }
+  .day-card:nth-child(7) { animation-delay: 0.35s; }
+
+  .day-header {
+    background: var(--dark);
+    color: var(--cream);
+    padding: 0.9rem 1.4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .day-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-style: italic;
+  }
+
+  .day-kcal {
+    font-size: 0.75rem;
+    background: var(--terracotta);
+    color: white;
+    padding: 0.2rem 0.7rem;
+    border-radius: 100px;
+    font-weight: 500;
+  }
+
+  .meals-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  }
+
+  .meal-block {
+    padding: 1.1rem 1.3rem;
+    border-right: 1px solid #f0ece4;
+    border-bottom: 1px solid #f0ece4;
+  }
+
+  .meal-block:last-child { border-right: none; }
+
+  .meal-label {
+    font-size: 0.62rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--sage);
+    font-weight: 500;
+    margin-bottom: 0.4rem;
+  }
+
+  .meal-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 0.25rem;
+  }
+
+  .meal-desc {
+    font-size: 0.77rem;
+    color: #6b6657;
+    line-height: 1.45;
+  }
+
+  .meal-kcal {
+    font-size: 0.7rem;
+    color: var(--terracotta);
+    font-weight: 500;
+    margin-top: 0.4rem;
+  }
+
+  .snack-block {
+    background: #faf8f3;
+    border-top: 1px solid #f0ece4;
+    padding: 0.75rem 1.3rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+  }
+
+  .snack-label {
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--warm-mid);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .snack-text {
+    font-size: 0.8rem;
+    color: #6b6657;
+  }
+
+  .snack-kcal {
+    margin-left: auto;
+    font-size: 0.7rem;
+    color: var(--terracotta);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .tips {
+    margin-top: 2.5rem;
+    background: var(--dark);
+    color: var(--cream);
+    border-radius: 12px;
+    padding: 1.8rem;
+  }
+
+  .tips h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+    color: var(--sage);
+  }
+
+  .tips ul {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 0.8rem;
+  }
+
+  .tips li {
+    font-size: 0.82rem;
+    padding-left: 1rem;
+    position: relative;
+    line-height: 1.5;
+    color: var(--warm-mid);
+  }
+
+  .tips li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--terracotta);
+  }
+
+  @media (max-width: 600px) {
+    .meals-grid { grid-template-columns: 1fr 1fr; }
+    .intro-strip { gap: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-tag">Nutrition Plan · Vegetarian</div>
+  <h1>7-Day Deficit<br>Meal Plan</h1>
+  <div class="header-sub">Moderately active · No meat · Balanced macros</div>
+  <div class="calorie-badge">~1,900 kcal / day</div>
+</header>
+
+<div class="container">
+
+  <div class="intro-strip">
+    <div class="intro-stat">
+      <span class="val">1,900</span>
+      <span class="lbl">Daily kcal target</span>
+    </div>
+    <div class="intro-stat">
+      <span class="val">~500</span>
+      <span class="lbl">kcal deficit / day</span>
+    </div>
+    <div class="intro-stat">
+      <span class="val">~0.5kg</span>
+      <span class="lbl">Est. weekly loss</span>
+    </div>
+    <div class="intro-stat">
+      <span class="val">100g+</span>
+      <span class="lbl">Protein / day</span>
+    </div>
+  </div>
+
+  <!-- DAY 1 -->
+  <div class="day-card">
+    <div class="day-header">
+      <span class="day-name">Monday</span>
+      <span class="day-kcal">1,895 kcal</span>
+    </div>
+    <div class="meals-grid">
+      <div class="meal-block">
+        <div class="meal-label">Breakfast</div>
+        <div class="meal-name">Greek Yogurt Bowl</div>
+        <div class="meal-desc">Full-fat Greek yogurt, mixed berries, 1 tbsp chia seeds, drizzle of honey</div>
+        <div class="meal-kcal">~420 kcal</div>
+      </div>
+      <div class="meal-block">
+        <div class="meal-label">Lunch</div>
+        <div class="meal-name">Lentil & Feta Salad</div>
+        <div class="meal-desc">Puy lentils, roasted red pepper, cucumber, feta, lemon-olive oil dressing</div>
+        <div class="meal-kcal">~520 kcal</div>
+      </div>
+      <div class="meal-block">
+        <div class="meal-label">Dinner</div>
+        <div class="meal-name">Tofu Stir-Fry</div>
+        <div class="meal-desc">Firm tofu, broccoli, snap peas, soy-ginger sauce, 80g brown rice</div>
+        <div class="meal-kcal">~580 kcal</div>
+      </div>
+    </div>
+    <div class="snack-block">
+      <span class="snack-label">Snacks</span>
+      <span class="snack-text">Apple + 2 tbsp almond butter · 25g mixed nuts</span>
+      <span class="snack-kcal">~375 kcal</span>
+    </div>
+  </div>
+
+  <!-- DAY 2 -->
+  <div class="day-card">
+    <div class="day-header">
+      <span class="day-name">Tuesday</span>
+      <span class="day-kcal">1,910 kcal</span>
+    </div>
+    <div class="meals-grid">
+      <div class="meal-block">
+        <div class="meal-label">Breakfast</div>
+        <div class="meal-name">Overnight Oats</div>
+        <div class="meal-desc">Rolled oats, oat milk, banana, 1 scoop vanilla protein powder, cinnamon</div>
+        <div class="meal-kcal">~450 kcal</div>
+      </div>
+      <div class="meal-block">
+        <div class="meal-label">Lunch</div>
+        <div class="meal-name">Egg & Avocado Wrap</div>
+        <div class="meal-desc">Whole-wheat wrap, 2 scrambled eggs, ½ avocado, baby spinach, chilli flakes</div>
+        <div class="meal-kcal">~510 kcal</div>
+      </div>
+      <div class="meal-block">
+        <div class="meal-label">Dinner</div>
+        <div class="meal-name">Black Bean Tacos</div>
+        <div class="meal-desc">2 corn tortillas, spiced black beans, charred corn, red cabbage slaw, lime crema</div>
+        <div class="meal-kcal">~590 kcal</div>
+      </div>
+    </div>
+    <div class="snack-block">
+      <span class="snack-label">Snacks</span>
+      <span class="snack-text">Low-fat cottage cheese + cucumber · Handful of grapes</span>
+      <span class="snack-kcal">~360 kcal</span>
+    </div>
+  </div>
+
+  <!-- DAY 3 -->
+  <div class="day-card">
+    <div class="day-header">
+      <span class="day-name">Wednesday</span>
+      <span class="day-kcal">1,880 kcal</span>
+    </div>
+    <div class="meals-grid">
+      <div class="meal-block">
+        <div class="meal-label">Breakfast</div>
+        <div class="meal-name">Veggie Omelette</div>
+        <div class="meal-desc">3-egg omelette with mushrooms, spinach, red onion, 1 slice whole-grain toast</div>
+        <div class="meal-kcal">~430 kcal</div>
+      </div>
+      <div class="meal-block">
+        <div class="meal-label">Lunch</div>
+        <div class="meal-name">Chickpea Buddha Bowl</div>
+        <div class="meal-desc">Roasted chickpeas, quinoa, roasted sweet potato, tahini dressing, kale</div>
+        <div class="meal-kcal">~560 kcal</div>
+      </div>
+      <div class="meal-block">
+        <div class="meal-label">Dinner</div>
+        <div class="meal-name">Tomato Lentil Soup</div>
+        <div class="meal-desc">Red lentil & tomato soup with cumin, a side of crusty wholegrain roll</div>
+        <div class="meal-kcal">~520 kcal</div>
+      </div>
+    </div>
+    <div class="snack-block">
+      <span class="snack-label">Snacks</span>
+      <span class="snack-text">Hummus + carrot sticks · Greek yogurt pot (low sugar)</span>
+      <span class="snack-kcal">~370 kcal</span>
+    </div>
+  </div>
+
+  <!-- DAY 4 -->
+  <div class="day-card">
+    <div class="day-header">
+      <span class="day-name">Thursday</span>
+      <span class="day-kcal">1,905 kcal</span>
+    </div>
+    <div class="meals-grid">
+      <div class="meal-block">
+        <div class="meal-label">Breakfast</div>
+        <div class="meal-name">Smoothie + Toast</div>
+        <div class="meal-desc">Spinach-banana-oat smoothie with protein powder; 1 slice rye toast with peanut butter</div>
+        <div class="meal-kcal">~460 kcal</div>
+      </div>
+      <div class="meal-block">
+        <div class="meal-label">Lunch</div>
+        <div class="meal-name">Halloumi & Grain Salad</div>
+        <div class="meal-desc">Grilled halloumi, farro, cherry tomatoes, olives, basil, balsamic glaze</div>
+        <div class="meal-kcal">~555 kcal</div>
+      </div>
+      <div class="meal-block">
+        <div class="meal-label">Dinner</div>
+        <div class="meal-name">Mushroom Risotto</div>
+        <div class="meal-desc">Mixed mushroom risotto, parmesan, thyme, side green salad (no dressing)</div>
+        <div class="meal-kcal">~570 kcal</div>
+      </div>
+    </div>
+    <div class="snack-block">
+      <span class="snack-label">Snacks</span>
+      <span class="snack-text">Hard-boiled egg + cherry tomatoes · Rice cake with cottage cheese</span>
+      <span class="snack-kcal">~320 kcal</span>
+    </div>
+  </div>
+
+  <!-- DAY 5 -->
+  <div class="day-card">
+    <div class="day-header">
+      <span class="day-name">Friday</span>
+      <span class="day-kcal">1,890 kcal</span>
+    </div>
+    <div class="meals-grid">
+      <div class="meal-block">
+        <div class="meal-label">Breakfast</div>
+        <div class="meal-name">Bircher Muesli</div>
+        <div class="meal-desc">Soaked oats, grated apple, walnuts, sultanas, low-fat yogurt</div>
+        <div class="meal-kcal">~430 kcal</div>
+      </div>
+      <div class="meal-block">
+        <div class="meal-label">Lunch</div>
+        <div class="meal-name">Veggie Sushi Bowl</div>
+        <div class="meal-desc">Sushi rice, edamame, cucumber, pickled ginger, avocado, sesame, soy dressing</div>
+        <div class="meal-kcal">~510 kcal</div>
+      </div>
+      <div class="meal-block">
+        <div class="meal-label">Dinner</div>
+        <div class="meal-name">Paneer Tikka Masala</div>
+        <div class="meal-desc">Paneer in spiced tomato-cream sauce, 80g basmati rice, side of wilted spinach</div>
+        <div class="meal-kcal">~610 kcal</div>
+      </div>
+    </div>
+    <div class="snack-block">
+      <span class="snack-label">Snacks</span>
+      <span class="snack-text">Banana + 1 tbsp peanut butter · Small handful dark chocolate chips</span>
+      <span class="snack-kcal">~340 kcal</span>
+    </div>
+  </div>
+
+  <!-- DAY 6 -->
+  <div class="day-card">
+    <div class="day-header">
+      <span class="day-name">Saturday</span>
+      <span class="day-kcal">1,920 kcal</span>
+    </div>
+    <div class="meals-grid">
+      <div class="meal-block">
+        <div class="meal-label">Breakfast</div>
+        <div class="meal-name">Shakshuka</div>
+        <div class="meal-desc">2 eggs poached in spiced tomato-pepper sauce, 1 slice sourdough to dip</div>
+        <div class="meal-kcal">~460 kcal</div>
+      </div>
+      <div class="meal-block">
+        <div class="meal-label">Lunch</div>
+        <div class="meal-name">Roasted Veg Flatbread</div>
+        <div class="meal-desc">Wholemeal flatbread, hummus, roasted courgette, aubergine, pomegranate seeds, mint</div>
+        <div class="meal-kcal">~530 kcal</div>
+      </div>
+      <div class="meal-block">
+        <div class="meal-label">Dinner</div>
+        <div class="meal-name">Butternut Squash Pasta</div>
+        <div class="meal-desc">Roasted squash sauce, whole-wheat pasta, sage, pine nuts, parmesan shavings</div>
+        <div class="meal-kcal">~580 kcal</div>
+      </div>
+    </div>
+    <div class="snack-block">
+      <span class="snack-label">Snacks</span>
+      <span class="snack-text">Orange + 2 oatcakes with almond butter · Green tea</span>
+      <span class="snack-kcal">~350 kcal</span>
+    </div>
+  </div>
+
+  <!-- DAY 7 -->
+  <div class="day-card">
+    <div class="day-header">
+      <span class="day-name">Sunday</span>
+      <span class="day-kcal">1,895 kcal</span>
+    </div>
+    <div class="meals-grid">
+      <div class="meal-block">
+        <div class="meal-label">Breakfast</div>
+        <div class="meal-name">Protein Pancakes</div>
+        <div class="meal-desc">Banana-oat pancakes (2 eggs + 1 scoop protein), topped with fresh berries</div>
+        <div class="meal-kcal">~480 kcal</div>
+      </div>
+      <div class="meal-block">
+        <div class="meal-label">Lunch</div>
+        <div class="meal-name">Minestrone Soup</div>
+        <div class="meal-desc">Hearty vegetable & borlotti bean soup, small hunk of crusty bread</div>
+        <div class="meal-kcal">~490 kcal</div>
+      </div>
+      <div class="meal-block">
+        <div class="meal-label">Dinner</div>
+        <div class="meal-name">Veggie Loaded Nachos</div>
+        <div class="meal-desc">Baked tortilla chips, refried beans, cheese, guacamole, salsa, jalapeños, sour cream</div>
+        <div class="meal-kcal">~580 kcal</div>
+      </div>
+    </div>
+    <div class="snack-block">
+      <span class="snack-label">Snacks</span>
+      <span class="snack-text">Celery + peanut butter · Low-fat cheese string + apple</span>
+      <span class="snack-kcal">~345 kcal</span>
+    </div>
+  </div>
+
+  <div class="tips">
+    <h2>Tips for Success</h2>
+    <ul>
+      <li>Prep grains (lentils, quinoa, rice) in bulk on Sunday to save time mid-week</li>
+      <li>Drink 2–3L of water daily — thirst is often mistaken for hunger</li>
+      <li>Eat protein at every meal to stay full and preserve muscle at the gym</li>
+      <li>Don't skip the snacks — they prevent overeating at dinner</li>
+      <li>Swap sauces for spices to add flavour without hidden calories</li>
+      <li>On gym days, eat your larger meals around your workout window</li>
+      <li>Track meals for the first 1–2 weeks to calibrate portion sizes</li>
+      <li>If hungry, bulk out meals with leafy greens — very low calorie, very filling</li>
+    </ul>
+  </div>
+
+</div>
+</body>
+</html>
